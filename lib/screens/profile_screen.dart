@@ -12,50 +12,15 @@ class ProfileScreen extends StatelessWidget {
     this.phoneNumber = 'Not provided',
   });
 
-  Widget _infoTile(String label, String value) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 10),
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 14),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.grey.withValues(alpha: 0.12)),
-      ),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Text(label, style: const TextStyle(fontSize: 14, color: Colors.grey)),
-          Expanded(
-            child: Text(
-              value,
-              textAlign: TextAlign.right,
-              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _detailRow(String label, String value) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(label, style: const TextStyle(fontSize: 14, color: Colors.grey)),
-        Text(value, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600)),
-      ],
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+
     return Scaffold(
-      backgroundColor: const Color(0xFFF8FAFC),
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
         title: const Text('Profile'),
         centerTitle: true,
-        backgroundColor: Colors.transparent,
-        elevation: 0,
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -63,12 +28,16 @@ class ProfileScreen extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+
               Container(
                 width: double.infinity,
                 padding: const EdgeInsets.all(18),
                 decoration: BoxDecoration(
                   gradient: const LinearGradient(
-                    colors: [Color(0xFF0F766E), Color(0xFF14B8A6)],
+                    colors: [
+                      Color(0xFF0F766E),
+                      Color(0xFF14B8A6),
+                    ],
                     begin: Alignment.topLeft,
                     end: Alignment.bottomRight,
                   ),
@@ -76,24 +45,42 @@ class ProfileScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
+
                     CircleAvatar(
                       radius: 34,
-                      backgroundColor: Colors.white.withValues(alpha: 0.2),
-                      child: const Icon(Icons.person, size: 30, color: Colors.white),
+                      backgroundColor:
+                          Colors.white.withOpacity(0.2),
+                      child: const Icon(
+                        Icons.person,
+                        size: 30,
+                        color: Colors.white,
+                      ),
                     ),
+
                     const SizedBox(width: 14),
+
                     Expanded(
                       child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
+                        crossAxisAlignment:
+                            CrossAxisAlignment.start,
                         children: [
+
                           Text(
                             userName,
-                            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: Colors.white),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 20,
+                              fontWeight: FontWeight.w700,
+                            ),
                           ),
+
                           const SizedBox(height: 4),
+
                           Text(
                             userEmail,
-                            style: TextStyle(fontSize: 13, color: Colors.white.withValues(alpha: 0.9)),
+                            style: TextStyle(
+                              color: Colors.white.withOpacity(0.9),
+                            ),
                           ),
                         ],
                       ),
@@ -101,72 +88,235 @@ class ProfileScreen extends StatelessWidget {
                   ],
                 ),
               ),
+
               const SizedBox(height: 18),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.white,
+                            Card(
+                elevation: 2,
+                shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: Colors.grey.withValues(alpha: 0.12)),
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text('Profile strength', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700)),
-                    const SizedBox(height: 8),
-                    LinearProgressIndicator(
-                      value: 0.84,
-                      minHeight: 8,
-                      backgroundColor: const Color(0xFFE5E7EB),
-                      valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFF0F766E)),
-                    ),
-                    const SizedBox(height: 8),
-                    Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children: const [
-                        Chip(label: Text('Verified'), avatar: Icon(Icons.verified, size: 16, color: Color(0xFF0F766E))),
-                        Chip(label: Text('Secure'), avatar: Icon(Icons.shield_outlined, size: 16, color: Color(0xFF0F766E))),
-                        Chip(label: Text('Active'), avatar: Icon(Icons.flash_on, size: 16, color: Color(0xFF0F766E))),
-                      ],
-                    ),
-                  ],
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    crossAxisAlignment:
+                        CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Profile Strength',
+                        style: theme.textTheme.titleMedium
+                            ?.copyWith(
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      const LinearProgressIndicator(
+                        value: 0.84,
+                        minHeight: 8,
+                        backgroundColor: Color(0xFFE5E7EB),
+                        valueColor:
+                            AlwaysStoppedAnimation<Color>(
+                          Color(0xFF0F766E),
+                        ),
+                      ),
+
+                      const SizedBox(height: 8),
+
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 8,
+                        children: const [
+                          Chip(
+                            label: Text('Verified'),
+                            avatar: Icon(
+                              Icons.verified,
+                              size: 16,
+                              color: Color(0xFF0F766E),
+                            ),
+                          ),
+                          Chip(
+                            label: Text('Secure'),
+                            avatar: Icon(
+                              Icons.shield_outlined,
+                              size: 16,
+                              color: Color(0xFF0F766E),
+                            ),
+                          ),
+                          Chip(
+                            label: Text('Active'),
+                            avatar: Icon(
+                              Icons.flash_on,
+                              size: 16,
+                              color: Color(0xFF0F766E),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
                 ),
               ),
+
               const SizedBox(height: 18),
-              const Text('Personal Information', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 10),
-              _infoTile('Full Name', userName),
-              _infoTile('Email Address', userEmail),
-              _infoTile('Phone', phoneNumber),
-              _infoTile('Location', 'India'),
-              const SizedBox(height: 18),
-              const Text('Preferences', style: TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
-              const SizedBox(height: 10),
-              Container(
-                width: double.infinity,
-                padding: const EdgeInsets.all(14),
-                decoration: BoxDecoration(
-                  color: Colors.white,
-                  borderRadius: BorderRadius.circular(16),
-                  border: Border.all(color: Colors.grey.withValues(alpha: 0.12)),
+
+              Text(
+                'Personal Information',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
                 ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _detailRow('Theme', 'Light Mode'),
-                    const SizedBox(height: 8),
-                    _detailRow('Notifications', 'Enabled'),
-                    const SizedBox(height: 8),
-                    _detailRow('Language', 'English'),
-                  ],
+              ),
+
+              const SizedBox(height: 10),
+
+              _infoTile(
+                context,
+                'Full Name',
+                userName,
+              ),
+
+              _infoTile(
+                context,
+                'Email Address',
+                userEmail,
+              ),
+
+              _infoTile(
+                context,
+                'Phone',
+                phoneNumber,
+              ),
+
+              _infoTile(
+                context,
+                'Location',
+                'India',
+              ),
+
+              const SizedBox(height: 18),
+                            Text(
+                'Preferences',
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+
+              const SizedBox(height: 10),
+
+              Card(
+                elevation: 2,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Padding(
+                  padding: const EdgeInsets.all(14),
+                  child: Column(
+                    children: [
+                     
+                    _detailRow(
+  context,
+  'Theme',
+  Theme.of(context).brightness == Brightness.dark
+      ? 'Dark Mode'
+      : 'Light Mode',
+),
+
+const SizedBox(height: 8),
+
+_detailRow(
+  context,
+  'Notifications',
+  'Enabled',
+),
+
+const SizedBox(height: 8),
+
+_detailRow(
+  context,
+  'Language',
+  'English',
+),
+                    ],
+                  ),
                 ),
               ),
             ],
           ),
         ),
       ),
+    );
+  }
+
+  Widget _infoTile(
+    BuildContext context,
+    String label,
+    String value,
+  ) {
+    final theme = Theme.of(context);
+
+    return Card(
+      margin: const EdgeInsets.only(bottom: 10),
+      elevation: 2,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(
+          horizontal: 14,
+          vertical: 14,
+        ),
+        child: Row(
+          mainAxisAlignment:
+              MainAxisAlignment.spaceBetween,
+          children: [
+            Text(
+              label,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: theme.textTheme.bodyMedium?.color
+                    ?.withOpacity(0.7),
+              ),
+            ),
+
+            Expanded(
+              child: Text(
+                value,
+                textAlign: TextAlign.right,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+    Widget _detailRow(
+    BuildContext context,
+    String label,
+    String value,
+  ) {
+    final theme = Theme.of(context);
+
+    return Row(
+      mainAxisAlignment:
+          MainAxisAlignment.spaceBetween,
+      children: [
+        Text(
+          label,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            color: theme.textTheme.bodyMedium?.color
+                ?.withOpacity(0.7),
+          ),
+        ),
+
+        Text(
+          value,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+      ],
     );
   }
 }
